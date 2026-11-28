@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résidence Salicis — Visite interactive</title>
+<meta name="description" content="Résidence Salicis, Safsafa — Birkhadem, Alger. Explorez l'appartement en 3D, les disponibilités et les prestations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="assets/img/logo-mark.jpg" alt="">
+    <span><b>BBG</b> Promotion</span>
+  </a>
+  <nav class="links">
+    <a href="#residence">La résidence</a>
+    <a href="#explorer">Visite 3D</a>
+    <a href="#dispo">Disponibilités</a>
+    <a href="#prestations">Prestations</a>
+    <a href="#film">Film</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#contact">Réserver une visite</a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/img/hero.jpg" alt="Résidence Salicis au coucher du soleil"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Résidence 01 — En réalisation</p>
+    <h1>Salicis</h1>
+    <p class="hero-loc">Safsafa · Birkhadem · Alger</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#explorer">Explorer l'appartement en 3D</a>
+      <a class="btn btn-ghost" href="#film">▶ Visite filmée</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><b>149</b><span>Appartements</span></div>
+    <div><b>7</b><span>Blocs</span></div>
+    <div><b>224</b><span>Places de parking</span></div>
+    <div><b>2027</b><span>Livraison fin</span></div>
+  </div>
+  <a class="scroll-hint" href="#residence" aria-label="Défiler">↓</a>
+</section>
+
+<!-- ============ RESIDENCE ============ -->
+<section class="sec" id="residence">
+  <div class="wrap two">
+    <div class="intro reveal">
+      <p class="eyebrow">La résidence</p>
+      <h2>Un nouveau standard de confort à Safsafa</h2>
+      <p>La Résidence Salicis allie architecture contemporaine, prestations haut de gamme et sécurité optimale. Elle se compose de <b>7 blocs résidentiels</b> répartis en deux parties, pour une organisation fluide et un cadre de vie agréable.</p>
+      <ul class="facts">
+        <li><span>Typologies</span><b>T3 · T4 · T5 · Duplex</b></li>
+        <li><span>Appartements</span><b>149</b></li>
+        <li><span>Stationnement</span><b>224 places en sous-sol</b></li>
+        <li><span>Livraison</span><b>Fin 2027</b></li>
+      </ul>
+    </div>
+    <div class="viewer reveal" id="extViewer">
+      <div class="viewer-stage"></div>
+      <div class="viewer-cap"></div>
+      <button class="vnav prev" aria-label="Précédent">‹</button>
+      <button class="vnav next" aria-label="Suivant">›</button>
+      <div class="viewer-thumbs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPLORER 3D ============ -->
+<section class="sec sec-dark" id="explorer">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Visite interactive</p>
+      <h2>Entrez dans l'appartement</h2>
+      <p class="muted">Cliquez sur une pièce pour y entrer. Faites glisser pour tourner autour du plan.</p>
+    </div>
+  </div>
+  <div class="explorer reveal">
+    <div class="plan-stage" id="planStage">
+      <div class="plan-zoom" id="planZoom">
+        <svg id="plan" role="img" aria-label="Plan 3D de l'appartement T4"></svg>
+      </div>
+      <div class="plan-tools">
+        <button id="rotL" aria-label="Tourner à gauche">⟲</button>
+        <button id="rotR" aria-label="Tourner à droite">⟳</button>
+      </div>
+      <p class="plan-note">Plan illustratif — sera remplacé par le plan officiel du promoteur.</p>
+    </div>
+    <aside class="unit-card">
+      <div class="types" id="typeTabs">
+        <button class="on" data-t="T4">T4</button>
+        <button data-t="T3">T3</button>
+        <button data-t="T5">T5</button>
+        <button data-t="Duplex">Duplex</button>
+      </div>
+      <p class="eyebrow">Appartement type</p>
+      <h3 id="unitTitle">Le T4 familial</h3>
+      <div class="unit-kpis">
+        <div><b id="kSurf">≈ 120</b><span>m² habitables</span></div>
+        <div><b>3</b><span>Chambres</span></div>
+        <div><b>1</b><span>Salle de bain</span></div>
+      </div>
+      <ul class="room-list" id="roomList"></ul>
+      <p class="tiny">Surfaces indicatives, non contractuelles.</p>
+      <a class="btn btn-gold btn-block" href="#contact" data-prefill="T4">Demander le plan officiel</a>
+    </aside>
+  </div>
+
+  <!-- Room viewer -->
+  <div class="room" id="room" aria-hidden="true">
+    <div class="room-imgs" id="roomImgs"></div>
+    <div class="room-shade"></div>
+    <div class="room-top">
+      <button class="btn btn-ghost btn-sm" id="roomBack">← Retour au plan</button>
+      <span class="room-crumb">Salicis · T4</span>
+    </div>
+    <div class="room-info">
+      <p class="eyebrow" id="roomArea"></p>
+      <h3 id="roomName"></h3>
+      <p id="roomDesc"></p>
+    </div>
+    <button class="vnav prev" id="roomPrev" aria-label="Vue précédente">‹</button>
+    <button class="vnav next" id="roomNext" aria-label="Vue suivante">›</button>
+    <div class="room-dots" id="roomDots"></div>
+    <nav class="room-tabs" id="roomTabs"></nav>
+  </div>
+</section>
+
+<!-- ============ DISPONIBILITES ============ -->
+<section class="sec" id="dispo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Disponibilités</p>
+      <h2>Choisissez votre appartement</h2>
+      <p class="muted">Sélectionnez un bloc, puis un appartement. <span class="demo-tag">Données de démonstration</span></p>
+    </div>
+    <div class="dispo reveal">
+      <div class="dispo-left">
+        <div class="blocks" id="blockTabs"></div>
+        <div class="filters" id="filters">
+          <button class="on" data-f="all">Tous</button>
+          <button data-f="T3">T3</button>
+          <button data-f="T4">T4</button>
+          <button data-f="T5">T5</button>
+          <button data-f="Duplex">Duplex</button>
+          <label class="only"><input type="checkbox" id="onlyFree"> Disponibles uniquement</label>
+        </div>
+        <div class="tower" id="tower"></div>
+        <div class="legend">
+          <span><i class="st-libre"></i>Disponible</span>
+          <span><i class="st-reserve"></i>Réservé</span>
+          <span><i class="st-vendu"></i>Vendu</span>
+        </div>
+      </div>
+      <div class="lot-card" id="lotCard">
+        <p class="muted">Cliquez sur un appartement pour voir sa fiche.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESTATIONS ============ -->
+<section class="sec sec-cream" id="prestations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Prestations & équipements</p>
+      <h2>Le haut standing, dans chaque détail</h2>
+    </div>
+    <div class="presta reveal" id="presta"></div>
+  </div>
+</section>
+
+<!-- ============ LOCALISATION ============ -->
+<section class="sec" id="lieu">
+  <div class="wrap two">
+    <div class="intro reveal">
+      <p class="eyebrow">Emplacement</p>
+      <h2>Safsafa, Birkhadem</h2>
+      <p>Au cœur d'un quartier résidentiel calme des hauteurs d'Alger, avec un accès rapide aux grands axes.</p>
+      <ul class="facts">
+        <li><span>Rocade Sud</span><b>8 min</b></li>
+        <li><span>Commune</span><b>Birkhadem</b></li>
+        <li><span>Sécurité</span><b>Résidence fermée 24h/24</b></li>
+      </ul>
+    </div>
+    <figure class="map reveal">
+      <img src="assets/img/map.jpg" alt="Vue aérienne de Safsafa et de la Rocade Sud" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FILM ============ -->
+<section class="sec sec-dark" id="film">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Visite filmée</p>
+      <h2>La résidence en mouvement</h2>
+    </div>
+    <div class="film reveal">
+      <video controls playsinline preload="none" poster="assets/img/tower.jpg">
+        <source src="assets/video/salicis.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="strip reveal" id="strip"></div>
+  </div>
+</section>
+
+<!-- ============ PAIEMENT ============ -->
+<section class="sec" id="paiement">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Modalités d'acquisition</p>
+      <h2>Un échéancier aligné sur l'avancement des travaux</h2>
+    </div>
+    <div class="pay reveal">
+      <div class="pay-bar">
+        <div style="--w:20"><b>20%</b><span>Réservation</span></div>
+        <div style="--w:15"><b>15%</b><span>Infrastructure</span></div>
+        <div style="--w:35"><b>35%</b><span>Gros œuvres</span></div>
+        <div style="--w:25"><b>25%</b><span>Finitions</span></div>
+        <div style="--w:5"><b>5%</b><span>Clés</span></div>
+      </div>
+      <div class="pay-cols">
+        <div>
+          <h4>Auto-financement</h4>
+          <ul>
+            <li>Contrat de réservation officiel</li>
+            <li>Virement, versement ou chèque bancaire</li>
+            <li>Reçu de paiement à chaque tranche</li>
+            <li>Acte de vente + livret foncier à la livraison</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Financement bancaire</h4>
+          <ul>
+            <li>Simulation auprès de nos banques partenaires</li>
+            <li>Dossier transmis à la banque par BBG Promotion</li>
+            <li>Accompagnement complet jusqu'à l'accord</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec sec-dark" id="contact">
+  <div class="wrap two">
+    <div class="intro reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Réservez votre visite</h2>
+      <p>Notre équipe commerciale vous accompagne à chaque étape.</p>
+      <ul class="facts">
+        <li><span>Téléphone</span><b><a href="tel:+213556000222">0556 00 02 22</a></b></li>
+        <li><span>Bureau</span><b>Cité des Travailleurs N°23, Dar El Beïda</b></li>
+        <li><span>Horaires</span><b>Samedi – Jeudi · 8h – 17h</b></li>
+      </ul>
+    </div>
+    <form class="form reveal" id="form">
+      <label>Nom complet<input name="nom" required autocomplete="name"></label>
+      <label>Téléphone<input name="tel" required type="tel" autocomplete="tel"></label>
+      <label>Type d'appartement
+        <select name="type" id="fType">
+          <option>T3</option><option selected>T4</option><option>T5</option><option>Duplex</option><option>À définir</option>
+        </select>
+      </label>
+      <label>Message<textarea name="msg" rows="3" id="fMsg"></textarea></label>
+      <button class="btn btn-gold btn-block" type="submit">Envoyer sur WhatsApp</button>
+      <p class="tiny">Réponse sous 24 heures ouvrables.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© BBG Promotion — Résidence Salicis</span>
+    <span>Images non contractuelles · Maquette de démonstration</span>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="https://wa.me/213556000222" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.1Z"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""><button aria-label="Fermer">✕</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
